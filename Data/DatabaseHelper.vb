@@ -1,8 +1,6 @@
 ﻿Imports System.Data.SqlClient
 
 Public Class DatabaseHelper
-    'Private ReadOnly connectionString As String = ConfigurationManager.ConnectionStrings("DB_CLIENTEConnectionString").ConnectionString
-
     Private ReadOnly connectionString As String
     Public Sub New()
         ' Conexión por defecto (Clientes)
