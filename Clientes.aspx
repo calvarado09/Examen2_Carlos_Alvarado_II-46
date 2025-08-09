@@ -1,6 +1,7 @@
 ﻿<%@ Page Title="" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Clientes.aspx.vb" Inherits="Examen2_Carlos_Alvarado_II_46.Clientes" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <asp:HiddenField ID="IdCliente" runat="server" />
     <div class="row mb-3">
         <div class="col-md-4">
 
@@ -50,23 +51,21 @@
 
 
 
-    <asp:GridView ID="Gv_Clientes" runat="server" AllowPaging="true"
-        OnSelectedIndexChanged="Gv_Clientes_SelectedIndexChanged"
-        OnRowDeleting="Gv_Clientes_RowDeleting"
-        AllowSorting="false" AutoGenerateColumns="False" DataKeyNames="ClienteId" 
-        DataSourceID="SqlDataSource1"  Width="794px" >
-        <Columns>
-            <asp:CommandField ShowSelectButton="true" />
-            <asp:BoundField DataField="ClienteId" HeaderText="ClienteId" InsertVisible="False" ReadOnly="True" SortExpression="ClienteId" />
-            <asp:BoundField DataField="Nombre" HeaderText="Nombre" SortExpression="Nombre" />
-            <asp:BoundField DataField="Apellidos" HeaderText="Apellidos" SortExpression="Apellidos" />
-            <asp:BoundField DataField="Cedula" HeaderText="Cedula" SortExpression="Cedula" />
-            <asp:BoundField DataField="Email" HeaderText="Email" SortExpression="Email" />
-            <asp:BoundField DataField="Telefono" HeaderText="Telefono" SortExpression="Telefono" />
-            <asp:CommandField ShowDeleteButton="true" />
-        </Columns>
+<asp:GridView ID="Gv_Clientes" runat="server" AllowPaging="true"
+    OnSelectedIndexChanged="Gv_Clientes_SelectedIndexChanged"
+    OnRowDeleting="Gv_Clientes_RowDeleting"
+    AllowSorting="false" AutoGenerateColumns="False" DataKeyNames="ClienteId"  
+    Width="794px" >
+    <Columns>
+        <asp:CommandField ShowSelectButton="true" />
+        <asp:BoundField DataField="ClienteId" HeaderText="ClienteId" InsertVisible="False" ReadOnly="True" SortExpression="ClienteId" />
+        <asp:BoundField DataField="Nombre" HeaderText="Nombre" SortExpression="Nombre" />
+        <asp:BoundField DataField="Apellidos" HeaderText="Apellidos" SortExpression="Apellidos" />
+        <asp:BoundField DataField="Cedula" HeaderText="Cedula" SortExpression="Cedula" />
+        <asp:BoundField DataField="Email" HeaderText="Email" SortExpression="Email" />
+        <asp:BoundField DataField="Telefono" HeaderText="Telefono" SortExpression="Telefono" />
+        <asp:CommandField ShowDeleteButton="true" />
+    </Columns>
 </asp:GridView>
-
-<asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:DB_CLIENTEConnectionString %>" ProviderName="<%$ ConnectionStrings:DB_CLIENTEConnectionString.ProviderName %>" SelectCommand="SELECT * FROM [CLIENTES]"></asp:SqlDataSource>
 
 </asp:Content>

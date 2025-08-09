@@ -44,19 +44,14 @@ Public Class ClienteRepository
     End Function
 
 
-    Public Function ReadCliente(clienteId As Integer) As DataTable
+    Public Function ReadCliente() As DataTable
         Dim db As New DatabaseHelper()
         Try
-            Dim query As String = "SELECT * FROM Clientes WHERE ClienteId = @clienteId"
+            Dim query As String = "SELECT * FROM Clientes"
 
-            Dim dt As DataTable = db.ExecuteQuery(
-            query,
-            New List(Of SqlParameter) From {
-                New SqlParameter("@clienteId", clienteId)
-            }
-        )
+            Dim dt As DataTable = db.ExecuteQuery(query)
 
-            dt.TableName = "Cliente"
+            dt.TableName = "Clientes"
             Return dt
         Catch ex As Exception
             Return Nothing
