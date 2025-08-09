@@ -14,6 +14,11 @@
                 <asp:TextBox ID="TxtApellido" CssClass="form-control" runat="server"></asp:TextBox>
             </div>
 
+            <div class="form-group mb-3">
+                <label for="TxtCedula">Cedula: </label>
+                <asp:TextBox ID="TxtCedula" CssClass="form-control" runat="server"></asp:TextBox>
+            </div>
+
 
             <div class="form-group mb-3">
                 <label for="txtEmail">Correo electrónico: </label>
@@ -48,13 +53,14 @@
     <asp:GridView ID="Gv_Clientes" runat="server" AllowPaging="true"
         OnSelectedIndexChanged="Gv_Clientes_SelectedIndexChanged"
         OnRowDeleting="Gv_Clientes_RowDeleting"
-        AllowSorting="true" AutoGenerateColumns="False" DataKeyNames="ClienteId" 
+        AllowSorting="false" AutoGenerateColumns="False" DataKeyNames="ClienteId" 
         DataSourceID="SqlDataSource1"  Width="794px" >
         <Columns>
             <asp:CommandField ShowSelectButton="true" />
             <asp:BoundField DataField="ClienteId" HeaderText="ClienteId" InsertVisible="False" ReadOnly="True" SortExpression="ClienteId" />
             <asp:BoundField DataField="Nombre" HeaderText="Nombre" SortExpression="Nombre" />
             <asp:BoundField DataField="Apellidos" HeaderText="Apellidos" SortExpression="Apellidos" />
+            <asp:BoundField DataField="Cedula" HeaderText="Cedula" SortExpression="Cedula" />
             <asp:BoundField DataField="Email" HeaderText="Email" SortExpression="Email" />
             <asp:BoundField DataField="Telefono" HeaderText="Telefono" SortExpression="Telefono" />
             <asp:CommandField ShowDeleteButton="true" />
