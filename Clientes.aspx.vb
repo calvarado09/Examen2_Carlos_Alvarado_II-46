@@ -25,13 +25,12 @@ Public Class Clientes
     End Sub
 
     Protected Sub Gv_Clientes_SelectedIndexChanged(sender As Object, e As EventArgs)
-        Dim index As Integer = Gv_Clientes.SelectedIndex ' Obtiene el índice de la fila seleccionada
+        Dim index As Integer = Gv_Clientes.SelectedIndex ' Obtiene el indice de la fila seleccionada
         Dim idDelCliente As Integer = Convert.ToInt32(Gv_Clientes.SelectedDataKey.Value) ' Obtiene el ID del cliente seleccionado
 
         If index >= 0 Then
-            Dim row = Gv_Clientes.Rows(index) ' Obtiene la fila seleccionada
+            Dim row = Gv_Clientes.Rows(index)
 
-            ' Crear objeto cliente con datos de las celdas (ajusta índices si tienes columnas ocultas o diferentes)
             Dim cliente As New Cliente() With {
                 .Nombre = row.Cells(2).Text,
                 .Apellidos = row.Cells(3).Text,
@@ -40,10 +39,9 @@ Public Class Clientes
                 .Telefono = row.Cells(6).Text
             }
 
-            ' Guardar el Id en el HiddenField (o en otro control oculto)
             IdCliente.Value = idDelCliente.ToString()
 
-            ' Cargar los datos en los TextBox para edición
+
             TxtNombre.Text = cliente.Nombre
             TxtApellido.Text = cliente.Apellidos
             TxtCedula.Text = cliente.Cedula
@@ -97,7 +95,7 @@ Public Class Clientes
 
         ' Verificar si IdCliente tiene valor para decidir insertar o actualizar
         If String.IsNullOrWhiteSpace(IdCliente.Value) Then
-            ' Inserción
+            ' Insercion
             Dim resultado As Boolean = repo.Insertar(cliente)
             If resultado Then
                 lblMensaje.Text = "Cliente agregado exitosamente."
@@ -107,14 +105,14 @@ Public Class Clientes
                 lblMensaje.Text = "Error al agregar el cliente."
             End If
         Else
-            ' Actualización
+            ' Actualizacion
             cliente.ClienteId1 = Convert.ToInt32(IdCliente.Value)
             Dim resultado As Boolean = repo.Actualizar(cliente)
             If resultado Then
                 lblMensaje.Text = "Cliente actualizado correctamente."
                 LimpiarCampos()
                 cargarGridView()
-                IdCliente.Value = String.Empty ' Limpiar el hiddenfield para nueva inserción
+                IdCliente.Value = String.Empty ' Limpiar el hiddenfield para nueva inserciomn
             Else
                 lblMensaje.Text = "Error al actualizar el cliente."
             End If

@@ -5,7 +5,7 @@ Public Class UsuarioRepository
     Private helperLogin As DatabaseHelper
 
     Public Sub New()
-        ' Inicializa el helper con la conexión de Login
+        ' Inicializatr el helper con la conexión de Login
         helperLogin = New DatabaseHelper("Login")
     End Sub
     Public Function RegistrarUsuario(usuario As Usuario) As Boolean

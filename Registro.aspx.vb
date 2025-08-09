@@ -20,7 +20,7 @@
         Dim exito As Boolean = repo.RegistrarUsuario(usuario)
 
         If exito Then
-            Response.Redirect("Login.aspx") ' O muestra mensaje de éxito
+            Response.Redirect("Login.aspx")
         Else
             lblError.Text = "Error al registrar usuario."
         End If

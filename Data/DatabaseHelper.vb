@@ -3,7 +3,7 @@
 Public Class DatabaseHelper
     Private ReadOnly connectionString As String
     Public Sub New()
-        ' Conexión por defecto (Clientes)
+        ' Conexión por defecto 
         connectionString = ConfigurationManager.ConnectionStrings("DB_CLIENTEConnectionString").ConnectionString
         EnsureErrorLogTableExists()
     End Sub
