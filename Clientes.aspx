@@ -55,7 +55,7 @@
     OnSelectedIndexChanged="Gv_Clientes_SelectedIndexChanged"
     OnRowDeleting="Gv_Clientes_RowDeleting"
     AllowSorting="false" AutoGenerateColumns="False" DataKeyNames="ClienteId"  
-    Width="794px" >
+    Width="1285px" >
     <Columns>
         <asp:CommandField ShowSelectButton="true" />
         <asp:BoundField DataField="ClienteId" HeaderText="ClienteId" InsertVisible="False" ReadOnly="True" SortExpression="ClienteId" />

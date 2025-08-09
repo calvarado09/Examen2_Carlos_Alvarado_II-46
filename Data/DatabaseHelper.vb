@@ -1,11 +1,24 @@
 ﻿Imports System.Data.SqlClient
 
 Public Class DatabaseHelper
-    Private ReadOnly connectionString As String = ConfigurationManager.ConnectionStrings("DB_CLIENTEConnectionString").ConnectionString
+    'Private ReadOnly connectionString As String = ConfigurationManager.ConnectionStrings("DB_CLIENTEConnectionString").ConnectionString
 
+    Private ReadOnly connectionString As String
     Public Sub New()
-        EnsureErrorLogTableExists() ' Asegúrate de que la tabla exista al crear una instancia.
+        ' Conexión por defecto (Clientes)
+        connectionString = ConfigurationManager.ConnectionStrings("DB_CLIENTEConnectionString").ConnectionString
+        EnsureErrorLogTableExists()
     End Sub
+
+
+    Public Sub New(connStringName As String)
+        ' Usa el nombre de la conexión para obtener la cadena del config
+        connectionString = ConfigurationManager.ConnectionStrings(connStringName).ConnectionString
+        EnsureErrorLogTableExists()
+    End Sub
+
+
+
 
     ' Método para obtener la conexión
     Public Function GetConnection() As SqlConnection
